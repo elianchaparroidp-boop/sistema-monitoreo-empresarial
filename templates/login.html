@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Monitoreo - Acceso</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+
+<body class="cuerpo-login">
+
+    <div class="contenedor-login-avanzado">
+        <div class="logo-sistema">📊</div>
+        <h2>Plataforma de Monitoreo</h2>
+        <p class="subtitulo">Ingresa tus credenciales de supervisor</p>
+
+        <form action="/autenticar" method="POST">
+            <div class="grupo-input-avanzado">
+                <label for="usuario">Identificador de Usuario</label>
+                <input type="text" id="usuario" name="usuario" placeholder="Ej: admin" required>
+            </div>
+            <div class="grupo-input-avanzado">
+                <label for="contrasena">Clave de Seguridad</label>
+                <input type="password" id="contrasena" name="contrasena" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-premium">Acceder al Panel Técnico</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

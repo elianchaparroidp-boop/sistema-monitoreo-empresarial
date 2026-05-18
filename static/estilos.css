@@ -1,0 +1,603 @@
+/* ==========================================================================
+   VARIABLES GLOBALES Y CONFIGURACIÓN (Paleta Dark Premium)
+   ========================================================================== */
+:root {
+    --bg-oscuro-profundo: #0f172a;
+    /* Fondo principal de la app */
+    --bg-panel: #1e293b;
+    /* Fondo de las barras y contenedores */
+    --bg-tarjeta: #1e293b;
+    /* Fondo de bloques modulares */
+    --texto-principal: #f8fafc;
+    /* Blanco suave para lectura */
+    --texto-mutado: #94a3b8;
+    /* Gris para etiquetas y secundarios */
+    --borde-sutil: #334155;
+    /* Bordes de separación */
+    --azul-premium: #3b82f6;
+    /* Color de acento para botones principales */
+    --azul-hover: #2563eb;
+    /* Estado hover del botón azul */
+}
+
+/* Restablecimiento básico */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: var(--texto-principal);
+    background-color: var(--bg-oscuro-profundo);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   1. PANTALLA DE INICIO DE SESIÓN (LOGIN GLASSMORPHISM)
+   ========================================================================== */
+.cuerpo-login {
+    background: radial-gradient(circle at top right, #1e1b4b, var(--bg-oscuro-profundo));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.contenedor-login-avanzado {
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--borde-sutil);
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.logo-sistema {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    color: var(--texto-mutado);
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.grupo-input-avanzado {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.grupo-input-avanzado label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--texto-mutado);
+    font-weight: 600;
+}
+
+.grupo-input-avanzado input {
+    width: 100%;
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid var(--borde-sutil);
+    border-radius: 8px;
+    color: white;
+    box-sizing: border-box;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.grupo-input-avanzado input:focus {
+    border-color: var(--azul-premium);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+    outline: none;
+}
+
+/* ==========================================================================
+   2. ESTRUCTURA DEL PANEL DE CONTROL (DASHBOARD)
+   ========================================================================== */
+.cuerpo-panel {
+    background-color: var(--bg-oscuro-profundo);
+}
+
+.barra-superior-premium {
+    background-color: var(--bg-panel);
+    border-bottom: 1px solid var(--borde-sutil);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.barra-superior-premium h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icono-marca {
+    font-size: 28px;
+}
+
+.estado-servidor {
+    display: block;
+    font-size: 11px;
+    color: #10b981;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.btn-cerrar {
+    color: var(--texto-mutado);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--borde-sutil);
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-cerrar:hover {
+    background: #334155;
+    color: white;
+}
+
+.contenido-panel {
+    padding: 35px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ==========================================================================
+   3. TARJETAS DE MÉTRICAS (KPIs)
+   ========================================================================== */
+.contenedor-metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.tarjeta-kpi {
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde-sutil);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-kpi h4 {
+    margin: 0;
+    color: var(--texto-mutado);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tarjeta-kpi .numero {
+    font-size: 36px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+/* Bordes superiores decorativos para KPIs de control */
+.kpi-normal {
+    border-top: 4px solid #10b981;
+}
+
+.kpi-alerta {
+    border-top: 4px solid #ef4444;
+}
+
+.kpi-efectividad {
+    border-top: 4px solid #06b6d4;
+}
+
+/* ==========================================================================
+   4. BLOQUES INTERACTIVOS (FORMULARIO Y GRÁFICA)
+   ========================================================================== */
+.bloque-principal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 992px) {
+    .bloque-principal {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tarjeta-premium {
+    background: var(--bg-tarjeta);
+    border: 1px solid var(--borde-sutil);
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-premium h3 {
+    margin-top: 0;
+    font-size: 18px;
+    color: var(--texto-principal);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--borde-sutil);
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--texto-mutado);
+    font-weight: 500;
+}
+
+select,
+textarea,
+input {
+    width: 100%;
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid var(--borde-sutil);
+    border-radius: 8px;
+    color: white;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+select:focus,
+textarea:focus,
+input:focus {
+    outline: none;
+    border-color: var(--azul-premium);
+}
+
+.btn-premium {
+    background-color: var(--azul-premium);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-premium:hover {
+    background-color: var(--azul-hover);
+}
+
+.btn-premium:active {
+    transform: scale(0.99);
+}
+
+.contenedor-grafica {
+    height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==========================================================================
+   5. CONTROLES DE LA TABLA (BUSCADOR Y FILTROS)
+   ========================================================================== */
+.encabezado-tabla-interactiva {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--borde-sutil);
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.encabezado-tabla-interactiva h3 {
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+.busqueda-contenedor {
+    flex-grow: 1;
+    max-width: 400px;
+}
+
+#inputBusqueda {
+    width: 100%;
+    padding: 10px 16px;
+    background: #0f172a;
+    border: 1px solid var(--borde-sutil);
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.acciones-interactivas {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-filtro {
+    background: #0f172a;
+    border: 1px solid var(--borde-sutil);
+    color: var(--texto-mutado);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-filtro:hover {
+    border-color: var(--texto-mutado);
+    color: white;
+}
+
+.btn-filtro.activo {
+    background: var(--azul-premium);
+    color: white;
+    border-color: var(--azul-premium);
+}
+
+.btn-exportar {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-exportar:hover {
+    background: #059669;
+}
+
+/* ==========================================================================
+   6. TABLA CORPORATIVA DE AUDITORÍA
+   ========================================================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 14px;
+    color: var(--texto-mutado);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--borde-sutil);
+    background-color: rgba(15, 23, 42, 0.2);
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid var(--borde-sutil);
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.01);
+}
+
+/* Formatos específicos de columnas */
+td code {
+    background: #0f172a;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: #f43f5e;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+}
+
+.col-fecha {
+    color: var(--texto-mutado);
+    font-size: 13px;
+}
+
+.col-obs {
+    color: #cbd5e1;
+}
+
+/* BADGES DE ESTADO (ETIQUETAS ENTERPRISE SEMÁNTICAS) */
+.badge-premium {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: inline-block;
+}
+
+.BadgeNormal {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.BadgePrecios {
+    background-color: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.BadgeIncidencia {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ==========================================================================
+   COMPONENTES DEL MENÚ NAVTABS DE ALTA FIDELIDAD
+   ========================================================================== */
+.menu-pestanas {
+    display: flex;
+    gap: 8px;
+    background: #0f172a;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid var(--borde-sutil);
+}
+
+.tab-link {
+    background: transparent;
+    border: none;
+    color: var(--texto-mutado);
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.tab-link:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-link.activo {
+    background: var(--azul-premium);
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Controladores de visibilidad de las Pestañas */
+.tab-content {
+    display: none;
+}
+
+.tab-content.activo {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   MENSAJES TOAST CON ANIMACIÓN DE SALIDA (SLIDE-OUT)
+   ========================================================================== */
+.toast-container {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.toast {
+    background: #1e293b;
+    border: 1px solid var(--borde-sutil);
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 320px;
+    animation: slideIn 0.4s ease-out forwards;
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+.toast.exito {
+    border-left: 4px solid #10b981;
+}
+
+.toast.error {
+    border-left: 4px solid #ef4444;
+}
+
+.toast.info {
+    border-left: 4px solid #3b82f6;
+}
+
+.toast-icono {
+    font-size: 20px;
+}
+
+.toast.exito .toast-icono {
+    color: #10b981;
+}
+
+.toast.error .toast-icono {
+    color: #ef4444;
+}
+
+.toast.info .toast-icono {
+    color: #3b82f6;
+}
+
+.toast-mensaje h4 {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+    color: white;
+}
+
+.toast-mensaje p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--texto-mutado);
+}
+
+/* Animación de entrada */
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animación de salida (Slide-out Right) */
+.toast.salir {
+    animation: slideOut 0.3s ease-in forwards;
+}
+
+@keyframes slideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
