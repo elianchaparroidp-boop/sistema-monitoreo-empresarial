@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Corporativo Integrado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="cuerpo-panel">
+
+    <div id="toast-container"></div>
+
+    <div class="layout-principal">
+
+        <aside class="sidebar-premium" id="sidebar">
+            <div class="marca">
+                <div class="marca-info" style="display: flex; align-items: center; gap: 15px;">
+                    <span class="icono-marca"><i class="ph ph-shield-check"></i></span>
+                    <div class="marca-textos">
+                        <h2>Plataforma<br>Comercial ERP</h2>
+                        <span class="estado-servidor"><i class="ph-fill ph-circle"></i> En línea</span>
+                    </div>
+                </div>
+                <button class="btn-toggle-sidebar" onclick="toggleSidebar()" title="Ocultar menú">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+
+            <nav class="menu-pestanas">
+                <div class="menu-separador">Operaciones</div>
+                <button class="tab-link activo" onclick="abrirModulo(event, 'modulo-operaciones')">
+                    <i class="ph ph-clipboard-text"></i> <span class="texto-tab">Inspección</span>
+                </button>
+                <button class="tab-link" onclick="abrirModulo(event, 'modulo-registro-ventas')">
+                    <i class="ph ph-currency-circle-dollar"></i> <span class="texto-tab">Ventas</span>
+                </button>
+                <button class="tab-link" onclick="abrirModulo(event, 'modulo-estadisticas')">
+                    <i class="ph ph-chart-pie-slice"></i> <span class="texto-tab">KPIs</span>
+                </button>
+
+                <div class="menu-separador">Administración</div>
+                <button class="tab-link" onclick="abrirModulo(event, 'modulo-usuarios')">
+                    <i class="ph ph-users"></i> <span class="texto-tab">Usuarios</span>
+                </button>
+                <button class="tab-link" onclick="abrirModulo(event, 'modulo-configuracion')">
+                    <i class="ph ph-gear"></i> <span class="texto-tab">Configuración</span>
+                </button>
+                <button class="tab-link" onclick="abrirModulo(event, 'modulo-soporte')">
+                    <i class="ph ph-lifebuoy"></i> <span class="texto-tab">Soporte</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/" class="btn-cerrar">
+                    <i class="ph ph-sign-out"></i> <span class="texto-tab">Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="contenido-panel">
+
+            <div class="contenedor-metricas">
+                <div class="tarjeta-kpi">
+                    <h4><i class="ph ph-buildings"></i> Puntos Inspeccionados</h4>
+                    <div class="numero" id="kpi-total">{{ metricas.total }}</div>
+                </div>
+                <div class="tarjeta-kpi kpi-normal">
+                    <h4><i class="ph ph-check-circle"></i> Estatus Normal</h4>
+                    <div class="numero" id="kpi-normales">{{ metricas.normales }}</div>
+                </div>
+                <div class="tarjeta-kpi kpi-alerta">
+                    <h4><i class="ph ph-warning-circle"></i> Incidentes Críticos</h4>
+                    <div class="numero" id="kpi-alertas">{{ metricas.alertas }}</div>
+                </div>
+                <div class="tarjeta-kpi kpi-efectividad">
+                    <h4><i class="ph ph-trend-up"></i> Efectividad de Red</h4>
+                    <div class="numero" id="kpi-efectividad">{{ metricas.efectividad }}</div>
+                </div>
+            </div>
+
+            <div id="modulo-operaciones" class="tab-content activo">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-note-pencil"></i> Registrar Verificación</h3>
+                        <form id="form-reporte" onsubmit="enviarReporte(event)">
+                            <div class="campo">
+                                <label>Punto de Venta / Sucursal:</label>
+                                <input type="text" name="punto_venta" placeholder="Ej: Forum, Rio, Los Paramos"
+                                    required>
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <div class="campo">
+                                <label>Estatus de Inspección:</label>
+                                <select name="estatus">
+                                    <option value="Operando Normal">Operando Normal</option>
+                                    <option value="Incidencia Comercial">Incidencia Comercial</option>
+                                    <option value="Precios Desactualizados">Precios Desactualizados</option>
+                                    <option value="Sin Datos Cargados">Sin Datos Cargados</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label>Novedades Detectadas:</label>
+                                <textarea name="observaciones" rows="3" placeholder="Detalles observados..."
+                                    required></textarea>
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <button type="submit" class="btn-premium" id="btn-submit-reporte">
+                                <i class="ph ph-paper-plane-right"></i> Inyectar Reporte
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-premium" style="display: flex; flex-direction: column;">
+                        <div class="encabezado-tabla-interactiva">
+                            <div class="busqueda-contenedor">
+                                <i class="ph ph-magnifying-glass"></i>
+                                <input type="text" id="inputBusqueda" onkeyup="buscarEnTabla()"
+                                    placeholder="Filtrar log por sucursal...">
+                            </div>
+                            <div class="acciones-interactivas">
+                                <button class="btn-filtro activo"
+                                    onclick="filtrarEstatus('Todos', event)">Todos</button>
+                                <button class="btn-filtro" onclick="filtrarEstatus('Normal', event)">Normales</button>
+                                <button class="btn-filtro" onclick="filtrarEstatus('Alerta', event)">Alertas</button>
+                                <a href="/exportar-excel?estatus=Todos" id="link-excel" class="btn-exportar">
+                                    <i class="ph ph-download-simple"></i> Exportar
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contenedor-tabla">
+                            <table id="tablaReportes">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Fecha/Hora</th>
+                                        <th>Sucursal</th>
+                                        <th>Estado</th>
+                                        <th>Observaciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-reportes">
+                                    {% if reportes|length == 0 %}
+                                    <tr class="empty-state-row">
+                                        <td colspan="5">
+                                            <div class="empty-state">
+                                                <i class="ph ph-folder-open"></i>
+                                                <p>Aún no hay reportes de operaciones registrados.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                    {% for reporte in reportes %}
+                                    <tr class="fila-dato"
+                                        data-estatus="{% if 'Normal' in reporte.estatus %}Normal{% else %}Alerta{% endif %}">
+                                        <td><code>#{{ reporte.id }}</code></td>
+                                        <td class="col-fecha">{{ reporte.fecha }}</td>
+                                        <td class="celda-tienda">{{ reporte.punto_venta }}</td>
+                                        <td>
+                                            <span
+                                                class="badge-premium {% if 'Normal' in reporte.estatus %}BadgeNormal{% elif 'Precios' in reporte.estatus %}BadgePrecios{% else %}BadgeIncidencia{% endif %}">
+                                                {% if 'Normal' in reporte.estatus %}
+                                                <i class="ph-fill ph-check-circle"></i>
+                                                {% elif 'Precios' in reporte.estatus %}
+                                                <i class="ph-fill ph-warning"></i>
+                                                {% else %}
+                                                <i class="ph-fill ph-warning-circle"></i>
+                                                {% endif %}
+                                                {{ reporte.estatus }}
+                                            </span>
+                                        </td>
+                                        <td class="col-obs celda-detalles">{{ reporte.observaciones }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo-registro-ventas" class="tab-content">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-receipt"></i> Ingresar Flujo de Venta</h3>
+                        <form id="form-venta" onsubmit="enviarVenta(event)">
+                            <div class="campo">
+                                <label>Seleccionar Sucursal:</label>
+                                <input type="text" name="punto_venta_venta" placeholder="Ej: Forum Humboldt" required>
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <div class="campo">
+                                <label>Categoría del Producto:</label>
+                                <select name="categoria">
+                                    <option value="Alimentos Frescos">Alimentos Frescos</option>
+                                    <option value="Abarrotes y Víveres">Abarrotes y Víveres</option>
+                                    <option value="Panadería y Pastelería">Panadería y Pastelería</option>
+                                    <option value="Lácteos y Embutidos">Lácteos y Embutidos</option>
+                                    <option value="Congelados">Congelados</option>
+                                    <option value="Confitería y Snacks">Confitería y Snacks</option>
+                                    <option value="Bebidas No Alcohólicas">Bebidas No Alcohólicas</option>
+                                    <option value="Bebidas Alcohólicas">Bebidas Alcohólicas</option>
+                                    <option value="Higiene Personal">Higiene Personal</option>
+                                    <option value="Limpieza del Hogar">Limpieza del Hogar</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label>Monto Facturado ($):</label>
+                                <input type="number" step="0.01" name="monto" placeholder="0.00" required min="0.01">
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <button type="submit" class="btn-premium btn-verde" id="btn-submit-venta">
+                                <i class="ph ph-check"></i> Procesar Venta
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-list-numbers"></i> Libro Diario de Ingresos Recientes</h3>
+                        <div class="contenedor-tabla" style="margin-top: 25px;">
+                            <table id="tablaVentas">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Sucursal</th>
+                                        <th>Categoría Lineal</th>
+                                        <th>Total Bruto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-ventas">
+                                    {% if ventas|length == 0 %}
+                                    <tr class="empty-state-row">
+                                        <td colspan="4">
+                                            <div class="empty-state">
+                                                <i class="ph ph-shopping-cart"></i>
+                                                <p>No se han registrado ventas aún.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                    {% for venta in ventas %}
+                                    <tr>
+                                        <td class="col-fecha">{{ venta.fecha }}</td>
+                                        <td class="celda-tienda">{{ venta.punto_venta }}</td>
+                                        <td>
+                                            <span class="badge-premium"
+                                                style="background: rgba(59,130,246,0.1); color:#60a5fa; border: 1px solid rgba(59,130,246,0.2);">
+                                                <i class="ph-fill ph-tag"></i> {{ venta.categoria }}
+                                            </span>
+                                        </td>
+                                        <td style="color: #34d399; font-weight: bold;">${{ "%0.2f" | format(venta.monto
+                                            | float) }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo-estadisticas" class="tab-content">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-chart-donut"></i> Distribución Operativa de Alertas</h3>
+                        <div class="contenedor-grafica">
+                            <canvas id="graficaDistribucion"></canvas>
+                        </div>
+                    </div>
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-microsoft-excel-logo"></i> Nota Técnica de Auditoría</h3>
+                        <p style="color: var(--texto-mutado); line-height: 1.8; margin-top: 20px; font-size: 15px;">
+                            El libro contable descargable en la pestaña de inspecciones incluye un motor inteligente de
+                            <strong style="color: white;">Tablas Dinámicas</strong> cruzadas (Pivot Tables de Pandas).
+                            <br><br>
+                            Al descargar el archivo, Excel desplegará automáticamente un cruce multidimensional
+                            sumando los ingresos por sucursal frente a sus respectivas líneas comerciales, ahorrando
+                            el trabajo manual de analítica de datos. La gráfica nativa también se generará internamente
+                            sin afectar el rendimiento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo-usuarios" class="tab-content">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-user-plus"></i> Registrar Nuevo Operador</h3>
+                        <form id="form-usuario" onsubmit="enviarUsuario(event)">
+                            <div class="campo">
+                                <label>Nombre Completo:</label>
+                                <input type="text" name="nombre" placeholder="Ej: German Martinez" required>
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <div class="campo">
+                                <label>Nombre de Usuario (Identificador):</label>
+                                <input type="text" name="usuario_login" placeholder="Ej: gmartinez" required>
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <div class="campo">
+                                <label>Rol asignado:</label>
+                                <select name="rol">
+                                    <option value="Supervisor de Campo">Supervisor de Campo</option>
+                                    <option value="Analista Contable">Analista Contable</option>
+                                    <option value="Auditor Externo">Auditor Externo</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label>Clave de Acceso:</label>
+                                <input type="password" name="contrasena" placeholder="••••••••" required>
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <button type="submit" class="btn-premium" id="btn-submit-usuario">
+                                <i class="ph ph-user-plus"></i> Dar de Alta Operador
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-users-three"></i> Operadores en el Sistema</h3>
+                        <div class="contenedor-tabla" style="margin-top: 25px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Usuario</th>
+                                        <th>Rol del Sistema</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-usuarios">
+                                    {% if usuarios|length == 0 %}
+                                    <tr class="empty-state-row">
+                                        <td colspan="3">
+                                            <div class="empty-state">
+                                                <i class="ph ph-users"></i>
+                                                <p>No hay más operadores registrados.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                    {% for usuario in usuarios %}
+                                    <tr>
+                                        <td><strong>{{ usuario.nombre }}</strong></td>
+                                        <td><code>{{ usuario.usuario }}</code></td>
+                                        <td>
+                                            <span class="badge-premium"
+                                                style="background: rgba(139, 92, 246, 0.1); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.2);">
+                                                {{ usuario.rol }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo-configuracion" class="tab-content">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium" style="grid-column: span 2;">
+                        <h3><i class="ph ph-sliders"></i> Preferencias del Motor ERP</h3>
+                        <form id="form-configuracion" onsubmit="enviarConfiguracion(event)" style="margin-top: 20px;">
+                            <div style="display:flex; gap: 20px; flex-wrap:wrap; margin-bottom: 20px;">
+                                <div class="campo" style="flex:1;">
+                                    <label>Nombre de la Empresa:</label>
+                                    <input type="text" name="nombre_empresa"
+                                        value="{{ config.nombre_empresa if config else 'Corporativo Avanzado' }}"
+                                        required>
+                                </div>
+                                <div class="campo" style="flex:1;">
+                                    <label>Frecuencia de Monitoreo:</label>
+                                    <select name="frecuencia_monitoreo">
+                                        <option value="Tiempo Real" {% if config and
+                                            config.frecuencia_monitoreo=='Tiempo Real' %}selected{% endif %}>Tiempo Real
+                                        </option>
+                                        <option value="Cada Hora" {% if config and
+                                            config.frecuencia_monitoreo=='Cada Hora' %}selected{% endif %}>Cada Hora
+                                        </option>
+                                        <option value="Diario" {% if config and config.frecuencia_monitoreo=='Diario' or
+                                            not config %}selected{% endif %}>Diario</option>
+                                        <option value="Semanal" {% if config and config.frecuencia_monitoreo=='Semanal'
+                                            %}selected{% endif %}>Semanal</option>
+                                    </select>
+                                </div>
+                                <div class="campo" style="flex:1;">
+                                    <label>Alertas Críticas:</label>
+                                    <select name="alertas_criticas">
+                                        <option value="Activo" {% if config and config.alertas_criticas=='Activo' or not
+                                            config %}selected{% endif %}>Activo</option>
+                                        <option value="Inactivo" {% if config and config.alertas_criticas=='Inactivo'
+                                            %}selected{% endif %}>Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-premium" id="btn-submit-config">
+                                <i class="ph ph-floppy-disk"></i> Guardar Configuración
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo-soporte" class="tab-content">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-headset"></i> Levantar Ticket de Soporte</h3>
+                        <form id="form-soporte" onsubmit="enviarTicket(event)">
+                            <div class="campo">
+                                <label>Asunto:</label>
+                                <input type="text" name="asunto" placeholder="Ej: Error al exportar reporte" required>
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <div class="campo">
+                                <label>Prioridad:</label>
+                                <select name="prioridad">
+                                    <option value="Baja">Baja</option>
+                                    <option value="Media" selected>Media</option>
+                                    <option value="Alta">Alta</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label>Descripción del Problema:</label>
+                                <textarea name="descripcion" rows="4" placeholder="Detalla el problema técnico..."
+                                    required></textarea>
+                                <span class="mensaje-error" style="display:none;"></span>
+                            </div>
+                            <button type="submit" class="btn-premium btn-rojo" id="btn-submit-soporte">
+                                <i class="ph ph-lifebuoy"></i> Enviar Ticket
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-list-bullets"></i> Historial de Soporte</h3>
+                        <div class="contenedor-tabla" style="margin-top: 25px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Asunto</th>
+                                        <th>Prioridad</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-tickets">
+                                    {% if tickets|length == 0 %}
+                                    <tr class="empty-state-row">
+                                        <td colspan="3">
+                                            <div class="empty-state">
+                                                <i class="ph ph-envelope-open"></i>
+                                                <p>No hay tickets de soporte registrados.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endif %}
+                                    {% for ticket in tickets %}
+                                    <tr>
+                                        <td><strong>{{ ticket.asunto }}</strong></td>
+                                        <td>
+                                            <span
+                                                class="badge-premium {% if ticket.prioridad == 'Alta' %}BadgeIncidencia{% elif ticket.prioridad == 'Media' %}BadgePrecios{% else %}BadgeNormal{% endif %}">
+                                                {{ ticket.prioridad }}
+                                            </span>
+                                        </td>
+                                        <td class="col-obs celda-detalles">{{ ticket.descripcion }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Sistema de Notificaciones Toast
+        function mostrarToast(mensaje, tipo = 'exito') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${tipo}`;
+
+            const icon = tipo === 'exito' ? 'ph-circle-wavy-check' : 'ph-warning-octagon';
+            toast.innerHTML = `<i class="ph ${icon}"></i> <span>${mensaje}</span>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('salir');
+                toast.addEventListener('animationend', () => {
+                    toast.remove();
+                });
+            }, 3500);
+        }
+
+        // Toggle Sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('colapsado');
+        }
+
+        // Abrir Módulo (Pestañas)
+        function abrirModulo(evt, moduloId) {
+            const contents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('activo');
+            }
+
+            const links = document.getElementsByClassName('tab-link');
+            for (let i = 0; i < links.length; i++) {
+                links[i].classList.remove('activo');
+            }
+
+            document.getElementById(moduloId).classList.add('activo');
+            if (evt) {
+                evt.currentTarget.classList.add('activo');
+            }
+
+            if (moduloId === 'modulo-estadisticas') {
+                cargarGrafica();
+            }
+        }
+
+        // Inicializar Gráfica de Distribución con Chart.js
+        let miGrafica = null;
+        function cargarGrafica() {
+            fetch('/api/datos-grafica')
+                .then(res => res.json())
+                .then(data => {
+                    const canvas = document.getElementById('graficaDistribucion');
+                    if (!canvas) return;
+                    const ctx = canvas.getContext('2d');
+                    if (miGrafica) {
+                        miGrafica.destroy();
+                    }
+                    miGrafica = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: data.labels,
+                            datasets: [{
+                                data: data.valores,
+                                backgroundColor: [
+                                    'rgba(16, 185, 129, 0.7)',  // Normal
+                                    'rgba(239, 68, 68, 0.7)',   // Incidencia
+                                    'rgba(245, 158, 11, 0.7)',  // Precios
+                                    'rgba(107, 114, 128, 0.7)'  // Sin Datos
+                                ],
+                                borderColor: [
+                                    '#10b981',
+                                    '#ef4444',
+                                    '#f59e0b',
+                                    '#6b7280'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: { color: '#fff' }
+                                }
+                            }
+                        }
+                    });
+                })
+                .catch(err => console.error("Error al cargar la gráfica:", err));
+        }
+
+        // Filtro y Búsqueda Interactiva en Tabla (Modulo Operaciones)
+        function buscarEnTabla() {
+            const input = document.getElementById('inputBusqueda').value.toLowerCase();
+            const filas = document.querySelectorAll('#tbody-reportes .fila-dato');
+            filas.forEach(fila => {
+                const tienda = fila.querySelector('.celda-tienda').textContent.toLowerCase();
+                fila.style.display = tienda.includes(input) ? '' : 'none';
+            });
+        }
+
+        function filtrarEstatus(estatus, event) {
+            const botones = document.querySelectorAll('.btn-filtro');
+            botones.forEach(btn => btn.classList.remove('activo'));
+            if (event) event.currentTarget.classList.add('activo');
+
+            const filas = document.querySelectorAll('#tbody-reportes .fila-dato');
+            filas.forEach(fila => {
+                if (estatus === 'Todos' || fila.getAttribute('data-estatus') === estatus) {
+                    fila.style.display = '';
+                } else {
+                    fila.style.display = 'none';
+                }
+            });
+
+            const linkExcel = document.getElementById('link-excel');
+            if (linkExcel) {
+                linkExcel.href = `/exportar-excel?estatus=${estatus}`;
+            }
+        }
+
+        // Placeholders funcionales para formularios
+        function enviarReporte(e) { e.preventDefault(); mostrarToast('Reporte inyectado con éxito al sistema'); }
+        function enviarVenta(e) { e.preventDefault(); mostrarToast('Flujo de venta procesado correctamente'); }
+        function enviarUsuario(e) { e.preventDefault(); mostrarToast('Nuevo operador dado de alta en la base de datos'); }
+        function enviarConfiguracion(e) { e.preventDefault(); mostrarToast('Preferencias del motor actualizadas'); }
+        function enviarTicket(e) { e.preventDefault(); mostrarToast('Ticket de soporte enviado correctamente', 'alerta'); }
+    </script>
+</body>
+
+</html>

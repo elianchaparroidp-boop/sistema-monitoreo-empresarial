@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Operaciones - Merchandiser</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="cuerpo-panel">
+
+    <div id="toast-container"></div>
+
+    <div class="layout-principal">
+
+        <aside class="sidebar-premium" id="sidebar">
+            <div class="marca">
+                <div class="marca-info" style="display: flex; align-items: center; gap: 15px;">
+                    <span class="icono-marca"><i class="ph ph-shopping-bag"></i></span>
+                    <div class="marca-textos">
+                        <h2>Módulo<br>Merchandising</h2>
+                        <span class="estado-servidor"><i class="ph-fill ph-circle"></i> Activo</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="menu-pestanas">
+                <div class="menu-separador">Campo</div>
+                <button class="tab-link activo" onclick="abrirModulo(event, 'modulo-operaciones')">
+                    <i class="ph ph-clipboard-text"></i> <span class="texto-tab">Inspección</span>
+                </button>
+                <button class="tab-link" onclick="abrirModulo(event, 'modulo-registro-ventas')">
+                    <i class="ph ph-currency-circle-dollar"></i> <span class="texto-tab">Ventas</span>
+                </button>
+                <div class="menu-separador">Gestión</div>
+                <button class="tab-link" onclick="abrirModulo(event, 'modulo-soporte')">
+                    <i class="ph ph-lifebuoy"></i> <span class="texto-tab">Soporte</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/" class="btn-cerrar">
+                    <i class="ph ph-sign-out"></i> <span class="texto-tab">Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="contenido-panel">
+
+            <div id="modulo-operaciones" class="tab-content activo">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-note-pencil"></i> Registrar Inspección</h3>
+                        <form id="form-reporte" onsubmit="enviarReporte(event)">
+                            <div class="campo">
+                                <label>Punto de Venta:</label>
+                                <input type="text" name="punto_venta" required>
+                            </div>
+                            <div class="campo">
+                                <label>Estatus:</label>
+                                <select name="estatus">
+                                    <option value="Operando Normal">Operando Normal</option>
+                                    <option value="Incidencia Comercial">Incidencia Comercial</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label>Observaciones:</label>
+                                <textarea name="observaciones" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-premium">Inyectar Reporte</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo-registro-ventas" class="tab-content">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-receipt"></i> Ingresar Flujo de Venta</h3>
+                        <form id="form-venta" onsubmit="enviarVenta(event)">
+                            <div class="campo">
+                                <label>Sucursal:</label>
+                                <input type="text" name="punto_venta_venta" required>
+                            </div>
+                            <div class="campo">
+                                <label>Monto Facturado ($):</label>
+                                <input type="number" step="0.01" name="monto" required>
+                            </div>
+                            <button type="submit" class="btn-premium btn-verde">Procesar Venta</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modulo-soporte" class="tab-content">
+                <div class="bloque-principal">
+                    <div class="tarjeta-premium">
+                        <h3><i class="ph ph-lifebuoy"></i> Levantar Ticket de Soporte</h3>
+                        <form id="form-soporte" onsubmit="enviarTicket(event)">
+                            <div class="campo">
+                                <label>Asunto:</label>
+                                <input type="text" name="asunto" required>
+                            </div>
+                            <div class="campo">
+                                <label>Descripción:</label>
+                                <textarea name="descripcion" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-premium btn-rojo">Enviar Ticket</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Funciones idénticas a las de coordinador para mantener la lógica de UI
+        function abrirModulo(evt, moduloId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('activo'));
+            document.querySelectorAll('.tab-link').forEach(l => l.classList.remove('activo'));
+            document.getElementById(moduloId).classList.add('activo');
+            evt.currentTarget.classList.add('activo');
+        }
+
+        function mostrarToast(mensaje, tipo = 'exito') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${tipo}`;
+            toast.innerHTML = `<span>${mensaje}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+
+</html>

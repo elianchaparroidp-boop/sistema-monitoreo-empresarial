@@ -1,0 +1,18 @@
+# Índice de Documentación
+
+1. [Planteamiento del Proyecto](01_planteamiento_proyecto.md)
+2. [Objetivos y Alcance](02_objetivos_alcance.md)
+3. [Requerimientos Funcionales](03_requerimientos_funcionales.md)
+4. [Requerimientos No Funcionales](04_requerimientos_no_funcionales.md)
+5. [Casos de Uso](05_casos_uso.md)
+6. [Reglas de Negocio](06_reglas_negocio.md)
+7. [Arquitectura General](07_arquitectura_general.md)
+8. [Diseño del Frontend](08_diseno_frontend.md)
+9. [Diseño del Backend](09_diseno_backend.md)
+10. [Modelo de Datos](10_modelo_datos.md)
+11. [API o Interfaces](11_api_interfaces.md)
+12. [Plan de Pruebas](12_plan_pruebas.md)
+13. [Manual Técnico](13_manual_tecnico.md)
+14. [Manual de Usuario](14_manual_usuario.md)
+15. [Bitácora de Avances](15_bitacora_avances.md)
+16. [Guía de Uso de Rules y Agents](../ai/README.md) (referencia a carpeta AI)
